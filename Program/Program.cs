@@ -56,7 +56,7 @@ namespace List
             }
             try
             {
-                string taskWithTimestamp = $"[{DateTime.Now:yyyy-MM-dd HH:mm}]";
+                string taskWithTimestamp = $"[{DateTime.Now:yyyy-MM-dd HH:mm}] {task}";
                 File.AppendAllText(todoFilePath, taskWithTimestamp + Environment.NewLine);
                 Console.WriteLine("Uppgift tillagd");
             }
