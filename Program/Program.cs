@@ -28,7 +28,7 @@ namespace List
                     case MenuChoice.Exit:
                     {
                             Console.WriteLine("Tack för att du använde vår app");
-                            break;
+                            return;
                     }
                     default:
                     {
@@ -41,7 +41,32 @@ namespace List
 
         private static void ShowTask()
         {
-            throw new NotImplementedException();
+            try
+            {
+                if (!File.Exists(todoFilePath))
+                {
+                    Console.WriteLine("Inga uppgifter hittades. Filen todo.text existerar inte");
+                    return;
+                }
+                string[] tasks = File.ReadAllLines(todoFilePath);
+
+                if (tasks.Length == 0)
+                {
+                    Console.WriteLine("Inga uppgifter i listan");
+                    return;
+                }
+
+                Console.WriteLine("Din todo lista");
+                for (int i = 0; i < tasks.Length; i++)
+                {
+                    Console.WriteLine($"{i + 1} {tasks[i]}");
+                }
+                Console.WriteLine($"\n Totalt: {tasks.Length} uppgift(er)");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Fel vid inläsning av text: {ex}");
+            }
         }
 
         private static void AddTask()
