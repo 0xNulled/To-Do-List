@@ -17,23 +17,23 @@ namespace List
                 {
                     case MenuChoice.AddTask:
                     {
-                            AddTask();
-                            break;
+                        AddTask();
+                        break;
                     }
                     case MenuChoice.ShowTask:
                     {
-                            ShowTask();
-                            break;
+                        ShowTask();
+                        break;
                     }
                     case MenuChoice.Exit:
                     {
-                            Console.WriteLine("Tack för att du använde vår app");
-                            return;
+                        Console.WriteLine("Tack för att du använde vår app");
+                        return;
                     }
                     default:
                     {
-                            Console.WriteLine("Ogiltigt input, försök igen");
-                            break;
+                        Console.WriteLine("Ogiltigt input, försök igen");
+                        break;
                     }
                 }
             }
@@ -48,6 +48,7 @@ namespace List
                     Console.WriteLine("Inga uppgifter hittades. Filen todo.text existerar inte");
                     return;
                 }
+
                 string[] tasks = File.ReadAllLines(todoFilePath);
 
                 if (tasks.Length == 0)
@@ -57,6 +58,7 @@ namespace List
                 }
 
                 Console.WriteLine("Din todo lista");
+
                 for (int i = 0; i < tasks.Length; i++)
                 {
                     Console.WriteLine($"{i + 1} {tasks[i]}");
@@ -79,6 +81,7 @@ namespace List
                 Console.WriteLine("uppgiften kan inte vara tom!");
                 return;
             }
+
             try
             {
                 string taskWithTimestamp = $"[{DateTime.Now:yyyy-MM-dd HH:mm}] {task}";
@@ -98,7 +101,7 @@ namespace List
                 return (MenuChoice)choice;
 
             }
-                return MenuChoice.Invalid;
+            return MenuChoice.Invalid;
 
         }
     }
