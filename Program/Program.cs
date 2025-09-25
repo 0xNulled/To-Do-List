@@ -4,39 +4,51 @@ namespace List
 {
     internal class Program
     {
+        private static readonly string todoFilePath = "todo.txt";
         static void Main()
         {
             while (true)
             {
                 Console.WriteLine("1: lägg till upgift \n2: Visa alla upgifter \n3: Avsluta");
+                Console.Write("ditt val:");
+                
                 MenuChoice choice = GetMenuChoice();
                 switch (choice)
                 {
                     case MenuChoice.AddTask:
-                        {
+                    {
+                            AddTask();
                             break;
-                        }
+                    }
                     case MenuChoice.ShowTask:
-                        {
+                    {
+                            ShowTask();
                             break;
-                        }
+                    }
                     case MenuChoice.Exit:
-                        {
+                    {
+                            Console.WriteLine("Tack för att du använde vår app");
                             break;
-                        }
-                        case MenuChoice.Invalid:
-                        {
-                            Console.WriteLine("Invalid input, försök igen");
-                            break;
-                        }
+                    }
                     default:
-                        {
+                    {
                             Console.WriteLine("Ogiltigt input, försök igen");
                             break;
-                        }
+                    }
                 }
             }
         }
+
+        private static void ShowTask()
+        {
+            throw new NotImplementedException();
+        }
+
+        private static void AddTask()
+        {
+            
+        }
+
         private static MenuChoice GetMenuChoice() {
             string? input = Console.ReadLine();
             if (input != null && int.TryParse(input, out int choice) && Enum.IsDefined(typeof(MenuChoice), choice))
